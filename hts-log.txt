@@ -1,0 +1,17 @@
+HTTrack3.49-8 launched on Fri, 26 Jun 2026 12:47:11 at https://xwallet.umasterking.com/
+(/data/data/com.termux/files/usr/bin/httrack https://xwallet.umasterking.com/ -O x_clone )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+12:47:24	Warning: 	Found for https://xwallet.umasterking.com/robots.txt
+12:47:24	Warning: 	File has moved from https://xwallet.umasterking.com/robots.txt to http://xwallet.umasterking.com/login
+12:47:25	Warning: 	Found for https://xwallet.umasterking.com/
+12:47:25	Warning: 	File has moved from https://xwallet.umasterking.com/ to http://xwallet.umasterking.com/login
+12:47:27	Warning: 	Found for xwallet.umasterking.com/robots.txt
+12:47:27	Warning: 	File has moved from xwallet.umasterking.com/robots.txt to http://xwallet.umasterking.com/login
+
+HTTrack Website Copier/3.49-8 mirror complete in 54 seconds : 59 links scanned, 56 files written (3624774 bytes overall) [2229076 bytes received at 41279 bytes/sec], 2274436 bytes transferred using HTTP compression in 31 files, ratio 35%, 13.3 requests per connection
+(No errors, 6 warnings, 0 messages)

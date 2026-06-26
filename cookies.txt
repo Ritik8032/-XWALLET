@@ -1,0 +1,7 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+xwallet.umasterking.com	TRUE	/	FALSE	1999999999	sessionid_mobile	MzM2OWE0MDEtMWMzOS00NmM0LTg3MGUtNTE1NWU2ZGUxNTA2
+xwallet.umasterking.com	TRUE	/	FALSE	1999999999	SameSite	Lax
+xwallet.umasterking.com	TRUE	/	FALSE	1999999999	forceDownloadApp	1
+xwallet.umasterking.com	TRUE	/	FALSE	1999999999	xsuperFgC	b1893168cc7247b0b4a6ca4ca0a3678c
+

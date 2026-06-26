@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from xwallet.umasterking.com/my-home-page by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 26 Jun 2026 07:17:49 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+    <title>xWallet Home</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width"/>
+</head>
+<body style="background-color: #f5f5f5;">
+<!--<script src="/js/cjs/vue-resource/1.5.1/vue-resource.min.js"></script>-->
+<!--<script src="https://cdn.jsdelivr.net/npm/vue@2"></script>-->
+<script src="js/cjs/vue/2.7/vue2.7.16.js"></script>
+<link href="js/cjs/vant/lib/index3860.css?v=1" rel="stylesheet" type="text/css">
+<!--<script src="/js/cjs/vant/lib/vant.min.js?v=1"></script>-->
+<!--<script src="/js/cjs/vue/2.6/vue.min.js"></script>-->
+<script src="js/cjs/axios/axios.js"></script>
+<link rel="stylesheet" type="text/css" href="css/xcoin/home/common-xcoin.css"/>
+<link rel="stylesheet" type="text/css" href="css/xcoin/home/index-coin.css"/>
+<html>
+<script src="js/cjs/jquery/3.2.1/jquery.min.js"></script>
+<script src="js/cjs/layer/2.3/layer.js"></script>
+<!--<script src="/js/cjs/vue/2.6/vue.min.js"></script>-->
+<script src="js/cjs/vue-resource/1.5.1/vue-resource.min.js"></script>
+<script src="js/cjs/vue-i18n/a/vue-i18n.js"></script>
+<script src="js/i18n/lang/en2e79.js?v=a002"></script>
+<script src="js/i18n/i18n.js"></script>
+<script src="js/cjs/vue-clipboard2/vue-clipboard.min3860.js?v=1"></script>
+<script src="js/common/common30f4.js?v=3"></script>
+<link href="js/cjs/vant/lib/index3860.css?v=1" rel="stylesheet" type="text/css">
+<script src="js/cjs/vant/lib/vant.min3860.js?v=1"></script>
+
+<link href="css/common/commonfc11.css?v=a001" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="js/cjs/twitter-bootstrap/4.1.0/css/bootstrap.min.css">
+<script src="js/cjs/popper.js/1.12.5/umd/popper.min.js"></script>
+<script src="js/cjs/twitter-bootstrap/4.1.0/js/bootstrap.min.js"></script>
+<link href="js/cjs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<script src="js/components/busi-component-image-uploadae52.js?v=5"></script>
+<script src="js/components/busi-component-order-image-upload1c07.js?v=17"></script>
+
+<script src="js/cjs/vant-composition-api/vue-composition-api.prod.js"></script>
+<script src="js/cjs/van-demi/vue-demi.js"></script>
+<script src="js/cjs/luchy-canvas/lucky-canvas.js"></script>
+
+<head>
+    <style>
+        body {
+            font-family: xcoinLight, xcoinBold, Gilroy-Regular, PingFangSC-Regular, Roboto, Helvetica Neue, Helvetica, Tahoma,
+            Arial, PingFang SC-Light, Microsoft YaHei;
+        }
+
+        @font-face {
+            font-family: 'xcoinLight';
+            src: url(font/Gilroy-Light.otf) format('opentype');
+        }
+
+        @font-face {
+            font-family: 'xcoinBold';
+            src: url(font/Gilroy-ExtraBold.otf) format('opentype');
+        }
+
+        .header-navbar {
+            color: white;
+            display: block;
+            text-align: center;
+            height: 2.5rem;
+            line-height: 1rem;
+        }
+
+
+    </style>
+</head>
+<body>
+<div id="header" v-cloak class="fixed-top" style="padding-right:0px;padding-left:0px;width:100%;z-index: 999">
+    <div>
+        <nav id="globalHeader" class="navbar bg-info header-navbar" v-show="showHeaderFlag"
+             style="margin-right:0px;margin-left:0px;width:100%;position:absolute; background-color: white;">
+            <i class="fa fa-angle-left" aria-hidden="true"
+               style="position:absolute;left:20px;float: left; font-size: 1.4rem;color: #333" v-show="showBackFlag"
+               v-on:click="window.history.back(-1);"></i>
+            <a class="navbar-brand" style="color:#333;font-family: xcoinBold;font-size: 1rem">{{title}}</a>
+            <!--            <i class="fa fa-home" aria-hidden="true"-->
+            <!--               style="position:absolute;right:20px;float: right; font-size: 1.4rem;color: #333"-->
+            <!--               v-show="showHomeButtonFlag" v-on:click="gotoPageHome()"></i>           -->
+            <img style="position:absolute;right:20px;float: right;width: 20px;height: 50%;top: 10px;"
+                 src="images/xcoin/home_hearder.png"
+                 v-show="showHomeButtonFlag" v-on:click="gotoPageHome()"/>
+        </nav>
+    </div>
+
+    <div :style="{marginTop: getAlertMsgMarginTop()+'rem'}" v-show="alertMsg">
+        <van-notice-bar
+                color="red"
+                background="login.html"
+                left-icon="volume-o"
+                :text="alertMsg"
+        />
+    </div>
+
+    <van-dialog v-if="showPayTip" v-model="showPayTip" title="Tips" confirm-button-text="Go to pay"
+                :cancel-button-text="payCancelBtnText"
+                :before-close="closeCheckPay" show-cancel-button>
+        <div style="margin: 10px 10px">
+            <span v-if="payOrderSubType === 'merchant_df_patch'">
+                You have a <span style="color: red"> replenishment order</span>, please complete it as soon as possible. Remaining time: {{payRemainTime}}
+            </span>
+            <span v-if="!payOrderSubType || payOrderSubType !== 'merchant_df_patch'">
+                You have an unfinished order, please complete it as soon as possible. Remaining time: {{payRemainTime}}
+            </span>
+        </div>
+    </van-dialog>
+
+    <div v-if="showWhatsappModal">
+        <div class="modal-mask" style="background-color: rgba(0, 0, 0, 0.7)">
+            <div class="modal-wrapper">
+                <div class="modal-dialog withdraw-approval-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" style="font-size: 0.8rem">{{editModalTitle}}</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+                                    v-on:click="showWhatsappModal = false">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div>
+                                <div>
+                                    <select v-model="selectedCode"
+                                            style="width: 20%;font-size: 0.8rem;display:inline-block">
+                                        <option v-for="country in countryCodes" :key="country.code"
+                                                :value="country.code">
+                                            {{ country.code }}
+                                        </option>
+                                    </select>
+                                    <input
+                                            style="width: 78%;display:inline-block;font-size: 0.9rem"
+                                            type="number"
+                                            class="form-control"
+                                            maxlength="15"
+                                            v-model="whatsapp"
+                                            placeholder="phone without area code"
+                                            @input="validatePhoneNumber"
+                                    />
+                                </div>
+                                <div style="padding-left: 28%" v-if="errorMessage">
+                                    <span style="color: red;font-size: 0.8rem">* {{errorMessage}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-success btn-sm" v-on:click="submitWhatsapp">Submit
+                            </button>
+<!--                            <button type="button" class="btn btn-secondary btn-sm"-->
+<!--                                    v-on:click="closeWhatsappSubmitDialog()">Cancel-->
+<!--                            </button>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    var MYACCOUNT_todayReceiveOrderSituation = '';
+    var MYACCOUNT_totalReceiveOrderSituation = '';
+
+
+    var headerVM = new Vue({
+        el: '#header',
+        data: {
+            title: '',
+            msgInterval: null,
+            showHeaderFlag: true,
+            showBackFlag: true,
+            showHomeButtonFlag: true,
+            langTitle: '',
+            waitOrderCount: 0,
+            unReadMsgCnt: 0,
+            isForbidden: 0,
+            isBindTelegram: 0,
+            isOwn: undefined,
+            showDepositFlag: false,
+
+            headerCntInterval: null,
+            ubackTelegram: '-1',
+            corporateTelegram: '-1',
+            isBlack: 0,
+            onlyUsdt: '0',
+            needBindEmail: 0,
+            canWalletOrder: 0,
+            showPayTip: false,
+            showPayLoading: false,
+            showPayMessage: undefined,
+            payCancelBtnText: '3s',
+            payOrderId: undefined,
+            payOrderSubType: undefined,
+            payRemainTime: '',
+            checkPayTimer: null,
+            checkPayCounter: 3,
+            walletOrderInterval: null,
+            user: {
+                ingWithdrawTaskCnt: 0,
+                ingDepositOrderCnt: 0,
+                ingDepositDFOrderCnt: 0
+            },
+            currentPathName: undefined,
+            isBindXWalletTelegram: 0,
+            walletBuyArticleId: null,
+            pendingArticleId: undefined,
+            lowDsSuccArticleId: undefined,
+            buyUsdtWithDigitalRupeeTutorial: undefined,
+            usdtSubmitVerifyMethod: 'close', // 初始按隐藏处理：配置加载(headCntData)前默认不显示 OTP 视图，避免 tg→close 时先显示再消失的闪烁；加载后回填真实值
+            corporateArticleId: undefined,
+            xwalletFastArticleId: undefined,
+            usdtArticleId: undefined,
+            alertMsg: undefined,
+            lotteryStatus: '0',
+            devUpdateStatus: '1',
+            subscribeLargeOrder: '0',
+            showBindWhatspp: '0',
+            showWhatsappModal: false,
+            selectedCode: '+91',
+            countryCodes: [
+                {name: 'India', code: '+91'},
+                {name: 'Malaysia', code: '+60'}
+            ],
+            isFormValid: false,
+            errorMessage: undefined,
+            whatsapp: undefined,
+            editMyWhatsappFlag: "0",
+            editModalTitle: "Submit your whatsapp for corporate account business",
+            thisWyInfo: {},
+            //不需要显示认证弹框的时候设置为false
+            needShowReAuthAlert: true
+        },
+        computed: {},
+        mounted: function () {
+            this.initLanguageTitle();
+            this.currentPathName = window.location.pathname;
+        },
+        created: function () {
+            window.getXhkey = this.getXhkey;
+            var that = this;
+            //android callback check sms device role
+            window.onPermissionResult = this.onPermissionResult;
+            //先发起后台升级的检测
+            // this.apiPfLevelCheck();
+            //5秒之后开始查询
+            that.getUserInfo();
+            setTimeout(() => that.loopGetHeaderCnt(), 800)
+            document.getElementById("globalHeader").classList.remove("bg-info");
+
+            that.walletOrderInterval = window.setInterval(function () {
+                that.checkWalletOrder();
+            }, 30000);
+            //查询是否有需要提醒不要登录的消息
+            that.getAlertNotLoginWalletInfo()
+        },
+        destroyed: function () {
+            window.clearInterval(this.headerCntInterval);
+            window.clearInterval(this.walletOrderInterval);
+            window.clearInterval(this.checkPayTimer);
+        },
+
+        methods: {
+            getXhkey() {
+                return 'xw.dd132dxhuif23fnfj14'
+            },
+            getAlertMsgMarginTop() {
+                if (this.showHeaderFlag) {
+                    return 2.5;
+                } else {
+                    return 0;
+                }
+            },
+            getContainerMarginTop() {
+                if (this.alertMsg) {
+                    return 5;
+                } else {
+                    return 2.5;
+                }
+            },
+            getUserInfo: function () {
+                var that = this;
+                that.$http.post('/zf/usdt/apiUMasterGetUserInfo', {}).then(function (res) {
+                    that.user = res.body.data;
+                });
+            },
+            loopGetHeaderCnt: function () {
+
+                var that = this;
+                that.headerCnt();
+                that.headerCntInterval = window.setInterval(function () {
+                    that.headerCnt();
+                }, 30000);
+            },
+            // apiPfLevelCheck: function(){
+            // 	var that = this;
+            // 	that.$http.get('/pfv2/apiPfLevelCheck').then(function(res) {});
+            // },
+            headerCnt: function () {
+                //查看是否有消息，查看是否有晋级未查看，查看是否有订单。 在一起处理。  使用数据库来查看。
+                var that = this;
+                that.$http.get('/pfv2/wallet/headCntData').then(function (res) {
+                    if (!res.body.data) return;
+                    that.waitOrderCount = res.body.data.waitOrderCount;
+
+                    that.unReadMsgCnt = res.body.data.unReadMsgCnt;
+                    that.isForbidden = res.body.data.isForbidden;
+                    that.isBlack = res.body.data.isBlack;
+                    that.isBindTelegram = res.body.data.isBindTelegram;
+                    that.isOwn = res.body.data.isOwn;
+                    that.ubackTelegram = res.body.data.ubackTelegram;
+                    that.corporateTelegram = res.body.data.corporateTelegram;
+                    that.onlyUsdt = res.body.data.onlyUsdt;
+                    that.needBindEmail = res.body.data.needBindEmail;
+                    that.canWalletOrder = res.body.data.canWalletOrder;
+                    that.isBindXWalletTelegram = res.body.data.isBindXWalletTelegram;
+                    that.walletBuyArticleId = res.body.data.walletBuyArticleId;
+                    that.pendingArticleId = res.body.data.pendingArticleId;
+                    that.lowDsSuccArticleId = res.body.data.lowDsSuccArticleId;
+                    that.buyUsdtWithDigitalRupeeTutorial = res.body.data.buyUsdtWithDigitalRupeeTutorial;
+                    that.usdtSubmitVerifyMethod = res.body.data.usdtSubmitVerifyMethod || 'tg';
+                    that.corporateArticleId = res.body.data.corporateArticleId;
+                    that.xwalletFastArticleId = res.body.data.xwalletFastArticleId;
+                    that.usdtArticleId = res.body.data.usdtArticleId;
+                    that.lotteryStatus = res.body.data.lotteryStatus
+                    that.devUpdateStatus = res.body.data.devUpdateStatus
+                    that.subscribeLargeOrder = res.body.data.subscribeLargeOrder
+                    that.showBindWhatspp = res.body.data.showBindWhatspp
+
+                    if(that.showBindWhatspp === '1') {
+                        that.showWhatsappModal = true
+                        that.editModalTitle = "Edit your whatsapp for corporate account business"
+                        // that.selectedCode = "+" + this.user.userWhatsapp.substring(0, this.selectedCode.length - 1)
+                        return;
+                    }
+                    if(this.user.userWhatsapp){
+                        this.whatsapp = this.user.userWhatsapp.substring(this.selectedCode.length - 1)
+                        this.selectedCode = "+" + this.user.userWhatsapp.substring(0, this.selectedCode.length - 1)
+                    }
+
+                    if (that.isOwn != null && that.isOwn != undefined && that.isOwn == '1') {
+                        return;
+                    }
+
+                });
+            },
+            goTo: function (url) {
+                window.location.href = url;
+            },
+            initLanguageTitle: function () {
+                var lang = getCookie('lang');
+                if (!lang) {
+                    lang = 'en_US'
+                    addCookie('lang', lang)
+                }
+                i18n.locale = lang
+                switch (lang) {
+                    case 'zh_CN':
+                        this.langTitle = '中'
+                        break;
+                    case 'en_US':
+                        this.langTitle = 'En'
+                        break;
+                }
+            },
+            switchLanguage: function () {
+                let lang = getCookie('lang');
+                switch (lang) {
+                    case 'zh_CN':
+                        lang = 'en_US'
+                        this.langTitle = 'En'
+                        break;
+                    case 'en_US':
+                        lang = 'zh_CN'
+                        this.langTitle = '中'
+                        break;
+                }
+                addCookie('lang', lang)
+                i18n.locale = lang
+                window.location.reload()
+            },
+            gotoPageHome: function () {
+                this.goTo('/my-home-page')
+            },
+            showPageMine: function () {
+            },
+            checkWalletOrder: function () {
+                var that = this;
+                if (that.showPayTip || that.currentPathName === 'deposit-order-pay' || that.showPayLoading) {
+                    return;
+                }
+                that.showPayLoading = true;
+                that.$http.post('/zf/xcoinApi/apiXCoinDepositOrderCheck', {}).then(function (res) {
+                    that.showPayLoading = false;
+                    if (!res.body.data) return;
+                    if (res.body.data.waitPayOrderCnt > 0) {
+                        if (res.body.data.orderSubType === 'merchant_df_patch') {
+                            that.showPayMessage = 'You have a replenishment order, please complete it as soon as possible. Remaining time: ' + res.body.data.remainTime;
+                        } else {
+                            that.showPayMessage = 'You have an unfinished order, please complete it as soon as possible. Remaining time: ' + res.body.data.remainTime;
+                        }
+                        that.showPayTip = true;
+                        that.payOrderId = res.body.data.orderId
+                        that.payOrderSubType = res.body.data.orderSubType
+                        that.payRemainTime = res.body.data.remainTime
+                        that.checkPayCountDown();
+                        // that.$dialog.confirm({
+                        //     title: 'Alert',
+                        //     message: 'You have a unfinished order, please complete it as soon as possible. Remaining time: ' + res.body.data.remainTime,
+                        //     confirmButtonText: 'Go to pay',
+                        //     cancelButtonText: that.payCancelBtnText,
+                        //     beforeClose: that.closeCheckPay,
+                        //     open: that.openCheckPay
+                        //     // opened: that.openCheckPay
+                        // }).then(() => {
+                        //     that.showPayTip = false;
+                        //     headerVM.goTo('/xcoin/xcoin-deposit-inr-order-pay?orderId=' + res.body.data.orderId)
+                        // }).catch(() => {
+                        //     that.showPayTip = false;
+                        // });
+                    } else {
+                        let needAuthInfos = res.body.data.showNeedReAuthorizeInfoList;
+                        that.showNeedReAuthSingleLoginDialog(needAuthInfos);
+                    }
+                }).finally(function (res) {
+
+                });
+            },
+            checkPayCountDown: function () {
+                var that = this;
+                that.checkPayTimer = setInterval(() => {
+                    that.payCancelBtnText = `${that.checkPayCounter}s`
+                    that.checkPayCounter--
+                    if (that.checkPayCounter < 0) {
+                        clearInterval(that.checkPayTimer)
+                        that.checkPayTimer = null
+                        that.payCancelBtnText = 'Cancel'
+                    }
+                }, 1000)
+            },
+            closeCheckPay(action, done) {
+                if (action === 'confirm' || this.payCancelBtnText === 'Cancel') {
+                    done()
+                    this.showPayTip = false;
+                    this.payCancelBtnText = '3s'
+                    this.checkPayCounter = 3
+                    if (action === 'confirm') {
+                        headerVM.goTo('/xcoin/xcoin-deposit-inr-order-pay?orderId=' + this.payOrderId)
+                    }
+                } else {
+                    done(false)
+                }
+            },
+            xWalletTodoFinish(missionKey) {
+                var that = this;
+                that.$http.post('/zf/xcoinApi/apiXCoinUserTodos', {
+                    apiType: 'completeTodo',
+                    missionKey: missionKey
+                }).then(function (res) {
+                    console.log(res.body.data);
+                }).finally(function (res) {
+                });
+            },
+            getAlertNotLoginWalletInfo() {
+                var that = this;
+                that.$http.post('/zf/xcoinApi/apiXCoinGetAlertNotLoginWalletInfo', {}).then(function (res) {
+                    if (!res.body.data) return;
+                    if (!that.alertMsg) {
+                        that.alertMsg = res.body.data.msg;
+                    }
+                    // that.alertMsg = 'Update every 10 minutes'
+                }).finally(function (res) {
+                });
+            },
+            submitWhatsapp() {
+                var that = this;
+                that.$toast.loading({
+                    duration: 0,
+                    forbidClick: true,
+                    loadingType: 'spinner',
+                    message: 'loading'
+                });
+                if (that.isFormValid) {
+                    that.$http.post('/zf/xcoinApi/apiXCoinSubmitCorporateWhatsapp', {
+                        whatsapp: that.selectedCode + that.whatsapp,
+                        editFlag: that.editMyWhatsappFlag
+                    }).then(function (res) {
+                        that.$toast.clear();
+                        that.showWhatsappModal = false;
+                        that.$toast.success('Submit success');
+                    }).catch(function (res) {
+                        that.$toast.clear();
+                    });
+                }
+            },
+            // 验证号码格式
+            validatePhoneNumber() {
+                const regex = /^\d{8,14}$/; // 只校验主号码部分（不含区号）
+                if (!this.whatsapp) {
+                    this.errorMessage = 'The number cannot be empty';
+                    this.isFormValid = false;
+                } else if (!regex.test(this.whatsapp)) {
+                    this.errorMessage = 'The number should have 8 to 14 digits';
+                    this.isFormValid = false;
+                } else {
+                    this.errorMessage = '';
+                    this.isFormValid = true;
+                }
+                console.log(this.errorMessage)
+            },
+            showNeedReAuthSingleLoginDialog(msgInfoList) {
+                var that = this;
+                //存在未完成订单时，不显示下面的弹框
+                if (that.showPayTip || !msgInfoList || msgInfoList.length === 0 || !that.needShowReAuthAlert) {
+                    return
+                }
+                //遍历msgInfoList
+                var msgInfo = msgInfoList[0];
+                let wyId = msgInfo.wyId
+                let alertMsg = msgInfo.alertMsg
+                let bankShortName = msgInfo.bankShortName
+                let bankName = msgInfo.bankName
+
+                that.$dialog.confirm({
+                    title: 'Alert',
+                    message: alertMsg,
+                    confirmButtonText: 'Authorize Now',
+                    cancelButtonText:'cancel'
+                }).then(() => {
+                    that.thisWyInfo.id = wyId
+                    that.thisWyInfo.bankShortName = bankShortName
+                    that.thisWyInfo.bankName = bankName
+                    that.checkNeedSendSms(that.thisWyInfo);
+                })
+            },
+
+            //检测wallet认证所需的短信权限的通用逻辑
+            onPermissionResult: function (msg) {
+                var that = this;
+                if (!that.thisWyInfo) {
+                    return
+                }
+                if (msg === '1') {
+                    window.location.href = ('/xcoin/xcoin-bind-upi-wallet-phone?wallet=' + that.thisWyInfo.bankShortName + '&step=fill_phone' + '&wyId=' + that.thisWyInfo.id + '&bankName=' + that.thisWyInfo.bankName)
+                } else {
+                    that.$dialog.alert({
+                        title: 'Permission Error Alert',
+                        message: "Unable to add " + that.thisWyInfo.bankName + ",necessary permissions are missing.",
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        that.$toast.clear();
+                    })
+                }
+            },
+            checkNeedSendSms(wyInfo) {
+                var that = this;
+                that.$toast.loading({
+                    duration: 0,
+                    forbidClick: true,
+                    loadingType: 'spinner',
+                    message: 'loading'
+                });
+                that.$http.post('/zf/xcoinApi/apiXCoinCheckWalletNeedSmsVerify', {
+                    bankShortName: wyInfo.bankShortName
+                }).then(function (res) {
+                    if (res.body.data.needSmsVerify === '1') {
+                        if (window.xhelper) {
+                            //确认有读取sim卡、发短信权限
+                            window.xhelper.initSimCardAndSms()
+                        } else {
+                            that.$toast({message: 'You must do this in the app'});
+                        }
+                    } else {
+                        window.location.href = ('/xcoin/xcoin-bind-upi-wallet-phone?wallet=' + wyInfo.bankShortName + '&step=fill_phone' + '&wyId='
+                            + wyInfo.id + '&bankName=' + wyInfo.bankName)
+                    }
+                }).catch(function (res) {
+                    that.$toast.clear();
+                })
+            },
+        }
+    });
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"6d3d68290d464cd0a3ee2c6a874f6dd5","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+
+<!-- Mirrored from xwallet.umasterking.com/my-home-page by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 26 Jun 2026 07:17:53 GMT -->
+</html>
+<div id="xCoinHome" v-cloak style="padding:5px;">
+    <div class="topbarHeader">
+        <van-skeleton title :row="5" :loading="sktLoading.top"
+                      :style="{marginTop: headerVM.alertMsg?'2.5rem':'0',padding: '10px'}">
+            <div class="group_8 flex-row"
+                 :style="{marginTop: headerVM.alertMsg?'2.5rem':'0',display: 'flex', alignItems: 'center'}">
+                <span class="text_28" style="font-family: xcoinBold">Hello,{{user.pfUser.realName}}</span>
+                <img v-if="usdtLevel" :src="'/images/xcoin/usdtlevel/usdt_'+usdtLevel+'.gif'"
+                     v-on:click="goToUsdtNoticeArticle"
+                     style="width: 80px;margin-left: 4px"/>
+                <div class="iconsHeader">
+                    <van-badge :dot="todoCount && todoCount>0" color="red" style="margin-right: 10px">
+                        <i class="iconHeader"><img src="images/xcoin/xc_task_a%402x.png"
+                                                   :class="{ flashing: todoCount > 0 }"
+                                                   @click="window.location.href= (newMemberTodoCount > 0 && user.onlyCorporateBusinessMember==='0') ? '/xcoin/xcoin-new-member-todo-list':'/xcoin/xcoin-todo-list'"
+                                                   style="width:24px;height:24px;"/></i>
+                    </van-badge>
+                    <van-badge :dot="unreadTotal && unreadTotal>0" color="red" style="margin-right: 10px">
+                        <i class="iconHeader"><img @click="goToArticleList"
+                                                   src="images/xcoin/xc_message_a%402x.png"
+                                                   style="width:24px;height:24px"/></i>
+                    </van-badge>
+                    <van-badge :dot="unreadAppMsgInnerTotal && unreadAppMsgInnerTotal>0" color="red"
+                               v-if="unreadAppMsgInnerTotal>=0">
+                        <i class="iconHeader"><img @click="goToAppMsgInnerList"
+                                                   src="images/xcoin/xc_user_app_msg_inner.png"
+                                                   style="width:24px;height:24px"/></i>
+                    </van-badge>
+
+                </div>
+            </div>
+            <div style="padding: 10px" onclick="window.location.href='login.html'">
+                <span class="text_29">xCoin&nbsp;Balance</span>
+                <div class="group_9 flex-row justify-between">
+                    <div class="image-text_10 flex-row">
+                        <img
+                                class="label_11"
+                                referrerpolicy="no-referrer"
+                                src="images/xcoin/coin_x2.png"
+                        />
+                        <span class="text-group_13"
+                              style="font-weight: bold;font-family: 'xcoinBold';margin-left: 10px">{{user.uwalletBalance}}</span>
+                    </div>
+                    <span style="margin-left: 10px">
+<!--                        l&nbsp;xCoin&nbsp;=&nbsp;l&nbsp;Rs-->
+                        <van-button plain hairline type="primary" color="rgba(18, 186, 123, 1)" size="small">Bill Details</van-button>
+                    </span>
+                </div>
+            </div>
+            <div class="group_10 flex-row justify-between">
+                <div class="group_11 flex-col" style="width: 48%"
+                     onclick="window.location.href='login.html'">
+                    <span class="text_31">Today&nbsp;orders</span>
+                    <div class="image-text_11 flex-row">
+                        <img
+                                class="image_9"
+                                referrerpolicy="no-referrer"
+                                src="images/xcoin/order_black.png">
+                        <!--                    <span class="text-group_14"-->
+                        <!--                          style="margin-left: 10px">{{summary.usdtOrderInfoSummary.rupeeTotalAmt}}</span>     -->
+                        <span class="text-group_14"
+                              style="margin-left: 10px">{{summary.usdtOrderInfoSummary.orderCnt ? summary.usdtOrderInfoSummary.orderCnt : 0}}</span>
+                    </div>
+                </div>
+                <div class="group_12 flex-row" style="width: 48%"
+                     onclick="window.location.href='login.html'">
+                    <div class="text-group_15 flex-col">
+                        <span class="text_32">Today&nbsp;profit [estimated]</span>
+                        <span class="text_33">Rs&nbsp;&nbsp;{{summary.usdtOrderInfoSummary.commissionTotalAmt}}</span>
+                    </div>
+                </div>
+            </div>
+        </van-skeleton>
+
+    </div>
+
+
+    <div :style="{height: 12.5 + (headerVM.alertMsg?2.5:0) +'rem'}"></div>
+    <div style="display: flex;justify-content: center;padding: 20px 0 0px;margin-bottom: 5px;">
+        <div class="logo"
+             onclick="window.location.href='login.html'">
+            <img src="images/xcoin/xc_buy_white%402x.png" style="width:48px;"/>
+            <br><label style="font-family: 'xcoinLight';color:#333333;">Buy</label>
+        </div>
+        <div class="logo" style="opacity: 100%;">
+            <img src="images/xcoin/xc_sell_white%402x.png" style="width:48px;"
+                 onclick="window.location.href='login.html'"/>
+            <br><label style="font-family: xcoinLight;color:#333333;">Sell</label>
+        </div>
+        <div class="logo">
+            <img src="images/xcoin/xc_upi_white%402x.png" style="width:48px;"
+                 onclick="window.location.href='login.html'"/>
+            <br><label style="font-family: xcoinLight;color:#333333;">+UPI</label>
+        </div>
+        <div class="logo">
+            <img src="images/xcoin/xc_buy_plus_white%402x.png" style="width:48px;"
+                 @Click="goToCorporateNoticeArticle()"/>
+            <br><label style="font-family: xcoinLight;color:#333333;font-size: 0.8rem;">Corporate</label>
+        </div>
+        <div v-show="user.agent" class="logo">
+            <img src="images/xcoin/xc_buy_plus_white%402x.png" style="width:48px;"
+                 @Click="gotoAgent()"/>
+            <br><label style="font-family: xcoinLight;color:#333333;font-size: 0.8rem;">Agent</label>
+        </div>
+        <!-- 招聘入口（recruitEntryShow 由 PageController.injectRecruitEntry 注入：开关+白名单+状态门控） -->
+        
+    </div>
+
+<!--暂时不放开-->
+<!--    <div v-show="user.agentPermission ==='visiable'" class="becomeAgent" @click="gotoApplyToAgentPage()">-->
+<!--        <van-row type="flex" justify="center">-->
+<!--            <van-col span="22">Come and become an agent-->
+<!--            </van-col>-->
+<!--            <van-col span="2" style="text-align: right">-->
+<!--                <img-->
+<!--                        class="thumbnail_7"-->
+<!--                        referrerpolicy="no-referrer"-->
+<!--                        src="/images/xcoin/xc_more_a.png"-->
+<!--                />-->
+<!--            </van-col>-->
+<!--        </van-row>-->
+<!--    </div>-->
+
+    <div style="width: 96%;margin-left:2% ">
+        <div class="block_7 flex-row justify-between" style="width: 100%"
+             onclick="window.location.href='login.html?tabActive=USDT'">
+            <span class="text_34" style="font-family: xcoinBold">Buy&nbsp;xCoin&nbsp;use&nbsp;usdt<a
+                    v-if="showUsdtTutorial"
+                    :href="`/xcoin/xcoin-article-info?id=${summary.buyUsdtWithDigitalRupeeTutorial}`"
+                    style="margin-left: 5px; font-size: 12px;color: rgba(18, 186, 123, 1);font-family:xcoinLight;text-decoration: underline;">Click learn how to buy</a></span>
+            <span>
+                <span class="text_home_go">GO</span>
+                            <img
+                                    class="thumbnail_7"
+                                    referrerpolicy="no-referrer"
+                                    src="images/xcoin/xc_more_a.png"
+                            />
+            </span>
+
+        </div>
+        <!-- 老样式：USDT 价格块（profit% + Binance/Platform Price）。xcoinPriceCardStyleV2!=1 时展示 -->
+        
+        <!-- 新样式：USDT 价格卡片（SVG 折线图+大字价格）。xcoinPriceCardStyleV2==1 时展示；折线为写死装饰，价格走接口实时值 -->
+        <van-skeleton :row="3" :loading="sktLoading.usdt" style="background-color: white;padding: 0px">
+            <div onclick="window.location.href='login.html?tabActive=USDT'"
+                 style="cursor:pointer;width:95%;margin:0 auto;background:#0d0d0d;border-radius:12px;padding:14px 16px;box-sizing:border-box;display:flex;align-items:stretch;">
+                <div style="flex:1 1 62%;min-width:0;display:flex;flex-direction:column;">
+                    <div style="color:#e6e6e6;font-size:13px;font-weight:bold;line-height:1.25;">xCoin Price<br/>Follows Market Fluctuations</div>
+                    <svg viewBox="0 0 300 90" preserveAspectRatio="none" style="width:100%;height:56px;display:block;margin-top:8px;">
+                        <line x1="0" y1="20" x2="300" y2="20" stroke="#2a2a2a" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+                        <line x1="0" y1="45" x2="300" y2="45" stroke="#2a2a2a" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+                        <line x1="0" y1="70" x2="300" y2="70" stroke="#2a2a2a" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+                        <path d="M0,74 C18,66 28,42 48,42 C66,42 76,70 96,62 C116,54 126,20 148,14 C166,10 178,40 198,48 C218,56 228,70 248,58 C266,48 280,42 295,30"
+                              fill="none" stroke="#1ed760" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                        <circle cx="295" cy="30" r="4" fill="#1ed760"/>
+                    </svg>
+                    <div style="display:flex;justify-content:space-between;color:#7a7a7a;font-size:11px;margin-top:6px;">
+                        <span style="color:#1ed760;">1H</span><span>1D</span><span>1W</span><span>1M</span><span>1Y</span>
+                    </div>
+                </div>
+                <div style="flex:0 0 34%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-left:10px;">
+                    <div style="color:#e6e6e6;font-size:13px;">Our Price (Rs)</div>
+                    <div style="color:#f5c518;font-size:30px;font-weight:800;line-height:1.1;margin:10px 0;">{{prices.usdtPriceUmaster ? prices.usdtPriceUmaster : '--'}}</div>
+                    <div style="color:#bfbfbf;font-size:12px;">1 xCoin = 1Rs</div>
+                </div>
+            </div>
+        </van-skeleton>
+        <div class="block_8 flex-row justify-between" style="width: 100%"
+             onclick="window.location.href='login.html'">
+            <span class="text_34" style="font-family: xcoinBold">Buy&nbsp;xCoin&nbsp;use&nbsp;rupee</span>
+            <span>
+                <span class="text_home_go">GO</span>
+                            <img
+                                    class="thumbnail_8"
+                                    referrerpolicy="no-referrer"
+                                    src="images/xcoin/xc_more_a.png"
+                            />
+            </span>
+
+        </div>
+        <van-skeleton :row="3" :loading="sktLoading.usdt" style="background-color: white;padding: 10px">
+            <div class="box_3 flex-col" onclick="window.location.href='login.html'">
+                <div class="text-wrapper_2">
+                    <span class="text_14">{{summary.walletOrderIncomeRate ? summary.walletOrderIncomeRate : '0'}}%</span>
+                    <span class="text_36">&nbsp;&nbsp;profit&nbsp;per&nbsp;each&nbsp;order</span>
+                </div>
+            </div>
+        </van-skeleton>
+
+        <!--&lt;!&ndash;        公户&ndash;&gt; window.location.href='/xcoin/xcoin-corporate-card'-->
+        <div class="block_8 flex-row justify-between" style="width: 100%"
+             @Click="goToCorporateNoticeArticle">
+            <span class="text_34" style="font-family: xcoinBold">Upload Corporate Card</span>
+            <span>
+                <span class="text_home_go">GO</span>
+                            <img
+                                    class="thumbnail_8"
+                                    referrerpolicy="no-referrer"
+                                    src="images/xcoin/xc_more_a.png"
+                            />
+            </span>
+
+        </div>
+        <van-skeleton :row="3" :loading="sktLoading.usdt" style="background-color: white;padding: 10px">
+            <div class="box_3 flex-col" @Click="goToCorporateNoticeArticle">
+                <div class="text-wrapper_2" style="text-align: center">
+                    <span style="font-family: xcoinBold;display: block;color: black;font-size: 20px;text-align: center;">Earn
+                        <span class="text_14">50K</span>
+                        every day!</span>
+                </div>
+            </div>
+        </van-skeleton>
+
+        <!--        <div class="block_8 flex-row justify-between" style="width: 100%"-->
+        <!--             onclick="window.location.href='/xcoin/xcoin-gathering-code'">-->
+        <!--            <span class="text_34" style="font-family: xcoinBold">Upload Atm Card(Mail to us)</span>-->
+        <!--            <span>-->
+        <!--                <span class="text_home_go">GO</span>-->
+        <!--                            <img-->
+        <!--                                    class="thumbnail_8"-->
+        <!--                                    referrerpolicy="no-referrer"-->
+        <!--                                    src="/images/xcoin/xc_more_a.png"-->
+        <!--                            />-->
+        <!--            </span>-->
+
+        <!--        </div>-->
+        <!--        <van-skeleton :row="3" :loading="sktLoading.usdt" style="background-color: white;padding: 10px">-->
+        <!--            <div class="box_3 flex-col" onclick="window.location.href='/xcoin/xcoin-gathering-code'">-->
+        <!--                <div class="text-wrapper_2" style="text-align: center">-->
+        <!--                    <span style="font-family: xcoinBold;display: block;color: black;font-size: 20px;text-align: center;">-->
+        <!--                        Rate : <span class="text_14">1.5%</span>-->
+        <!--                    </span>-->
+        <!--                </div>-->
+        <!--            </div>-->
+        <!--        </van-skeleton>-->
+
+        <div class="block_7 flex-row justify-between" style="width: 100%;margin-bottom: 10px;margin-top: 24px;"
+             onclick="window.location.href='login.html'">
+            <span class="text_34" style="font-family: xcoinBold">What's&nbsp;New</span>
+            <img
+                    class="thumbnail_7"
+                    referrerpolicy="no-referrer"
+                    src="images/xcoin/xc_more_a.png"
+            />
+        </div>
+        <van-skeleton :row="3" :loading="sktLoading.swipe" style="background-color: white;padding: 10px">
+            <van-swipe class="my-swipe" :autoplay="3000" indicator-color="white" v-if="swipeList && swipeList.length>0">
+                <van-swipe-item v-for="swipeInfo in swipeList">
+                    <image style="width:100%;border-radius: 8px;height: 84px" @click="goToArticleDetailPage(swipeInfo)"
+                           :src="swipeInfo.slideshowPicUrl"></image>
+                </van-swipe-item>
+            </van-swipe>
+        </van-skeleton>
+        <div class="block_7 flex-row justify-between" style="width: 100%;margin-bottom: 10px;margin-top: 20px;"
+             onclick="window.location.href='login.html'">
+            <span class="text_34" style="font-family: xcoinBold">More</span>
+            <img
+                    class="thumbnail_7"
+                    referrerpolicy="no-referrer"
+                    src="images/xcoin/xc_more_a.png"
+            />
+        </div>
+        <div class="block_9 flex-row justify-between">
+            <div class="block_5 flex-row">
+                <div class="image-text_14 flex-row justify-between"
+                     onclick="window.location.href='/xcoin/xcoin-article-list?type='+'Learn'">
+                    <div class="text-group_19 flex-col" style="width: 50%">
+                        <span class="text_19">Learn</span>
+                        <span class="text_20">New&nbsp;tutorials</span>
+                        <span class="text_21"
+                              v-show="!((readCountMap['Learn'] ? readCountMap['Learn'] : 0) + '' === '0')">{{readCountMap['Learn'] ? readCountMap['Learn'] : 0}}&nbsp;not&nbsp;read</span>
+                        <span class="text_21"
+                              v-show="((readCountMap['Learn'] ? readCountMap['Learn'] : 0) + '' === '0')">click for more</span>
+                    </div>
+                    <img
+                            class="image_5"
+                            referrerpolicy="no-referrer"
+                            src="images/xcoin/article_learn.png"
+                            style="width: 40%"
+                    />
+                </div>
+            </div>
+            <div class="block_6 flex-row justify-between"
+                 onclick="window.location.href='/xcoin/xcoin-article-list?type='+'Policy'">
+                <div class="text-group_20 flex-col" style="width: 50%">
+                    <span class="text_22">Policy</span>
+                    <span class="text_23">New&nbsp;rules</span>
+                    <span class="text_21"
+                          v-show="!((readCountMap['Policy'] ? readCountMap['Policy'] : 0) + '' === '0')">{{readCountMap['Policy'] ? readCountMap['Policy'] : 0}}&nbsp;not&nbsp;read</span>
+                    <span class="text_21"
+                          v-show="((readCountMap['Policy'] ? readCountMap['Policy'] : 0) + '' === '0')">click for more</span>
+                </div>
+                <img
+                        class="image_5"
+                        referrerpolicy="no-referrer"
+                        src="images/xcoin/article_rule.png"
+                        style="width: 40%"
+                />
+            </div>
+        </div>
+    </div>
+
+
+    <div class="lottery" v-if="headerVM.lotteryStatus === '1' || headerVM.isOwn === '1'">
+        <img @click="goToLottery"
+             :class="{ 'rotate-animation': animate }"
+             style="width: 64px; height: 64px"
+             src="images/xcoin/lottery/lottery.png"/>
+    </div>
+
+    <br><br><br><br><br><br>
+    <br><br><br><br><br><br>
+
+
+    <div v-show="showNotice" class="mask">
+        <div class="cardNotice">
+            <img src="images/xcoin/popup_bg.png" style="width: 100%; height: 70px;">
+            <div style="padding: 10px;">
+                <div style="text-align: center;font-family:xcoinBold;font-size: 20px;">{{autoDialog.title}}</div>
+                <div style="max-height: 300px;overflow-y: scroll">
+                    <div style="text-align: left;margin-top: 20px;">
+                        {{autoDialog.descContent}}
+                    </div>
+                    <div style="margin-top: 20px;" v-if="autoDialog && autoDialog.autoDialogPicUrl">
+                        <img :src='autoDialog.autoDialogPicUrl' v-if="autoDialog.autoDialogPicUrl"
+                             style="width: 100%;max-height: 250px;">
+                    </div>
+                </div>
+
+                <div style="display:flex;justify-content: center;gap:2rem;">
+                    <div class="group_1 flex-row justify-between">
+                        <div class="text-wrapper_dialog flex-col">
+                            <span class="text_5" @click="showNextDialog()">Close</span>
+                        </div>
+                        <span class="text_6" @click="showNotice = false;goToArticleDetailPage(autoDialog)">Go</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mask" v-show="showDownloadAppDialog">
+        <div class="modal-mask" style="color: #333">
+            <div class="modal-wrapper">
+                <div class="modal-dialog  ">
+                    <div class="modal-content" style="border:none; margin-top: 50px ;min-height: 150px">
+                        <div class="modal-body" style="text-align: center;padding:  0.5rem;">
+
+                            <div style="margin-top: 20px;margin-bottom: 20px">
+                                <div>
+                                    <image src="images/xcoin/alert.png" style="width: 40px"/>
+                                    <label style="font-size: 1.0rem">Download xWallet App get more money!</label>
+                                </div>
+                            </div>
+                            <!--                            <button v-if="forceDownloadApp!=='1'"-->
+                            <!--                                    style="border: none;background-color: #333;color: white;font-size: 1rem;padding-top: 5px;margin-right: 10px"-->
+                            <!--                                    type="button" class="btn btn-lg btn-warning"-->
+                            <!--                                    v-on:click="showDownloadAppDialog=false;getAutoDialog();">cancel-->
+                            <!--                            </button>-->
+                            <button type="button"
+                                    style="border: none;background-color: #12BA7B;color: white;font-size: 1rem;padding-top: 5px;"
+                                    class="btn btn-lg btn-success" v-on:click="downloadApp">download(Android)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<html>
+<link href="js/cjs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="css/xcoin/home/common-xcoin.css"/>
+<link rel="stylesheet" type="text/css" href="css/xcoin/home/index-coin.css"/>
+<head>
+    <style>
+        @font-face {
+            font-family: 'xcoinLight';
+            src: url(font/Gilroy-Light.otf) format('opentype');
+        }
+
+        @font-face {
+            font-family: 'xcoinBold';
+            src: url(font/Gilroy-ExtraBold.otf) format('opentype');
+        }
+
+        body {
+            font-family: xcoinLight;
+        }
+
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            align-items: center;
+            padding-top: 2px;
+        }
+
+        .block_10 {
+            box-shadow: inset 0px 1px 0px 0px rgba(229, 229, 229, 1);
+            background-color: rgba(255, 255, 255, 1);
+            border-radius: 16px 16px 0px 0px;
+            width: 100%;
+            margin-top: 24px;
+            padding: 6px 34px 7px 35px;
+        }
+
+        .image-text_15 {
+        }
+
+        .label_12 {
+            width: 24px;
+            height: 24px;
+            align-self: center;
+        }
+
+        .text-group_21 {
+            overflow-wrap: break-word;
+            color: rgba(51, 51, 51, 1);
+            font-size: 10px;
+            font-family: Gilroy-Regular;
+            font-weight: normal;
+            text-align: right;
+            white-space: nowrap;
+            line-height: 10px;
+            margin-top: 2px;
+        }
+
+        .image-text_16 {
+        }
+
+        .label_13 {
+            width: 24px;
+            height: 24px;
+            align-self: center;
+        }
+
+        .text-group_22 {
+            overflow-wrap: break-word;
+            color: rgba(102, 102, 102, 1);
+            font-size: 10px;
+            font-family: Gilroy-Regular;
+            font-weight: normal;
+            text-align: right;
+            white-space: nowrap;
+            line-height: 10px;
+            margin-top: 2px;
+        }
+
+        .image-text_17 {
+        }
+
+        .label_14 {
+            width: 24px;
+            height: 24px;
+            margin: 0 1px 0 2px;
+        }
+
+        .text-group_23 {
+            overflow-wrap: break-word;
+            color: rgba(102, 102, 102, 1);
+            font-size: 10px;
+            font-family: Gilroy-Regular;
+            font-weight: normal;
+            text-align: right;
+            white-space: nowrap;
+            line-height: 10px;
+            margin-top: 2px;
+        }
+
+        .image-text_18 {
+        }
+
+        .label_15 {
+            width: 24px;
+            height: 24px;
+            margin: 0 3px 0 2px;
+        }
+
+        .text-group_24 {
+            overflow-wrap: break-word;
+            color: rgba(102, 102, 102, 1);
+            font-size: 10px;
+            font-family: Gilroy-Regular;
+            font-weight: normal;
+            text-align: right;
+            white-space: nowrap;
+            line-height: 10px;
+            margin-top: 2px;
+        }
+
+    </style>
+
+</head>
+<body>
+<div id="footer" v-cloak>
+    <div class="bottom-bar" style="font-family: xcoinLight">
+        <div class="block_10 flex-row justify-between">
+            <div class="image-text_15 flex-col">
+                <img
+                        class="label_12"
+                        referrerpolicy="no-referrer"
+                        :src="(isCurrentUrlInclude('xcoin-home') || homeDefaultFlag)?'/images/xcoin/home_chose.png':'/images/xcoin/home.png'"
+                        v-on:click="goTo('/xcoin/xcoin-home')"/>
+                <span class="text-group_21"
+                      :style="{color:(isCurrentUrlInclude('xcoin-home') || homeDefaultFlag)?'#12BA7B':'#8a8a8a',fontFamily: 'xcoinLight'}">Home</span>
+            </div>
+            <div v-if="(headerVM.user.ingDepositOrderCnt + headerVM.user.ingDepositDFOrderCnt + headerVM.user.ingWithdrawTaskCnt) > 0">
+                <van-badge :content="`${headerVM.user.ingDepositOrderCnt + headerVM.user.ingDepositDFOrderCnt + headerVM.user.ingWithdrawTaskCnt}`">
+                    <div class="image-text_16 flex-col">
+                        <img
+                                class="label_13"
+                                referrerpolicy="no-referrer"
+                                :src="isCurrentUrlInclude('xcoin-order-history')?'/images/xcoin/order_chose.png':'/images/xcoin/order.png'"
+                                v-on:click="goTo('/xcoin/xcoin-order-history')"/>
+                        <span class="text-group_22"
+                              :style="{color:isCurrentUrlInclude('xcoin-order-history')?'#12BA7B':'#8a8a8a',fontFamily: 'xcoinLight'}">Orders</span>
+                    </div>
+                </van-badge>
+            </div>
+            <div v-else>
+                <div class="image-text_16 flex-col">
+                    <img
+                            class="label_13"
+                            referrerpolicy="no-referrer"
+                            :src="isCurrentUrlInclude('xcoin-order-history')?'/images/xcoin/order_chose.png':'/images/xcoin/order.png'"
+                            v-on:click="goTo('/xcoin/xcoin-order-history')"/>
+                    <span class="text-group_22"
+                          :style="{color:isCurrentUrlInclude('xcoin-order-history')?'#12BA7B':'#8a8a8a',fontFamily: 'xcoinLight'}">Orders</span>
+                </div>
+            </div>
+            <div class="image-text_17 flex-col">
+                <img
+                        class="label_14"
+                        referrerpolicy="no-referrer"
+                        :src="isCurrentUrlInclude('xcoin-subline-home')?'/images/xcoin/team_chose.png':'/images/xcoin/team.png'"
+                        v-on:click="goTo('/xcoin/xcoin-subline-home')"/>
+                <span class="text-group_23"
+                      :style="{color:isCurrentUrlInclude('xcoin-subline-home')?'#12BA7B':'#8a8a8a',fontFamily: 'xcoinLight'}">Team</span>
+            </div>
+<!--            <div class="image-text_18 flex-col">-->
+<!--                <img-->
+<!--                        class="label_15"-->
+<!--                        referrerpolicy="no-referrer"-->
+<!--                        style="margin-left: 8px"-->
+<!--                        :src="isCurrentUrlInclude('xcoin-member-rank-list')?'/images/xcoin/ranking_chose.png':'/images/xcoin/ranking.png'"-->
+<!--                        v-on:click="goTo('/xcoin/xcoin-member-rank-list')"/>-->
+<!--                <span class="text-group_23"-->
+<!--                      :style="{color:isCurrentUrlInclude('xcoin-member-rank-list')?'#12BA7B':'#8a8a8a',fontFamily: 'xcoinLight'}">Ranking</span>-->
+<!--            </div>-->
+            <div class="image-text_18 flex-col">
+                <img
+                        class="label_15"
+                        referrerpolicy="no-referrer"
+                        :src="isCurrentUrlInclude('xcoin-user-home')?'/images/xcoin/profile_chose.png':'/images/xcoin/profile.png'"
+                        v-on:click="goTo('/xcoin/xcoin-user-home')"/>
+                <span class="text-group_24" :style="{color:isCurrentUrlInclude('xcoin-user-home')?'#12BA7B':'#8a8a8a',fontFamily: 'xcoinLight'}">Profile</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!--<script src="/js/cjs/vant/lib/vant.min.js?v=1"></script>-->
+<script type="text/javascript">
+    var footerVM = new Vue({
+        el: '#footer',
+        data: {
+            currentPathName: '',
+            // showFooterFlag: true,
+            receiveOrderState: '',
+            switchHeartBeat: '',
+            user: {
+                ingWithdrawTaskCnt: 0,
+                ingDepositOrderCnt: 0,
+                ingDepositDFOrderCnt: 0
+            },
+            homeDefaultFlag: true
+        },
+        computed: {},
+        created: function () {
+            // 默认显示
+            // if (this.showFooterFlag == null) {
+            // this.showFooterFlag = true;
+            // }
+            // this.getUserInfo();
+            this.currentPathName = window.location.pathname;
+            console.log(this.currentPathName)
+        },
+        methods: {
+            getUserInfo: function () {
+                var that = this;
+                that.$http.post('/zf/usdt/apiUMasterGetUserInfo', {}).then(function (res) {
+                    that.user = res.body.data;
+                });
+            },
+            goTo: function (url) {
+                window.location.href = url;
+            },
+            //判断当前路径是否包含某字符串
+            isCurrentUrlInclude: function (url) {
+                if (this.currentPathName.indexOf(url) != -1) {
+                    this.homeDefaultFlag = false
+                    return true;
+                }
+                return false;
+            },
+        }
+    });
+</script>
+</body>
+</html>
+
+<style>
+    .logo {
+        text-align: center;
+        justify-content: center;
+        flex: 1
+    }
+
+    html {
+        /*font-feature-settings: "cv02", "cv03", "cv04", "cv11";*/
+        /*font-family: Inter var,sans-serif;*/
+        font-family: xcoinLight;
+        /*font-variation-settings: normal;*/
+        /*-webkit-font-smoothing: antialiased;*/
+
+    }
+
+    .flashing {
+        animation: flash 1.5s infinite;
+    }
+
+    @keyframes flash {
+        0%, 100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0;
+        }
+    }
+
+    .topbarHeader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 996;
+        padding-bottom: 10px;
+        /*height: 15rem;*/
+        /*background-image: url("https://xhprd.filapel.com/xcoin/bg1.png");*/
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        /*box-shadow: 0 2px 5px rgba(246, 246, 246, 0.9);*/
+        background-color: white;
+        opacity: 0.98;
+        color: black;
+
+    }
+
+
+    .iconsHeader {
+        margin-left: auto;
+        display: flex;
+        cursor: pointer;
+        padding: 5px;
+        padding-right: 12px;
+        padding-top: 10px;
+
+    }
+
+
+    .mask {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5); /* 黑色半透明背景 */
+        z-index: 9999;
+        /*display: none;*/
+    }
+
+    .cardNotice {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        background: white;
+
+        border-radius: 10px;
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .lottery {
+        position: fixed;
+        right: 0;
+        bottom: 18%;
+        z-index: 1000;
+    }
+
+    .rotate-animation {
+        animation: rotate 10s linear infinite;
+    }
+
+    @keyframes rotate {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .becomeAgent {
+        padding: 10px;
+        margin-bottom: 10px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #fff;
+        text-shadow: 0 0 5px #000;
+        background: linear-gradient(135deg,
+        #ffd700 0%,
+        #ffec80 25%,
+        #ffd700 50%,
+        #ffec80 75%,
+        #ffd700 100%);
+        background-size: 200% 200%;
+        border-radius: 8px;
+        box-shadow: 0 0 0 rgba(255, 215, 0, 0.7);
+        animation: shine 3s linear infinite;
+    }
+
+    @keyframes shine {
+        0% {
+            background-position: 0% 50%;
+        }
+        100% {
+            background-position: 100% 50%;
+        }
+    }
+
+
+</style>
+
+<script>
+
+    var xCoinHome = new Vue({
+        el: '#xCoinHome',
+        data: {
+            global: GLOBAL,
+            showNotice: false,
+            swipeList: undefined,
+            autoDialog: {},
+            autoDialogIndex: 0,
+            dialogList: [],
+            prices: {
+                marketPrice: undefined,
+                usdtPriceUmaster: undefined,
+            },
+            user: {
+                pfUser: {},
+                bankCardBind: undefined,
+                transactionPasswordSet: undefined,
+                bankCardCnt: 0,
+                uwalletBalance: "0.00",
+                subLineCnt: 0,
+                onlyCorporateBusinessMember: 0,
+                agentPermission: undefined,//是否有权限申请
+            },
+            summary: {
+                usdtOrderInfoSummary: {},
+                ingDepositOrderCnt: undefined,
+                ingWithdrawTaskCnt: undefined,
+            },
+            todoCount: undefined,
+            newMemberTodoCount: undefined,
+            readCountMap: {},
+            unreadTotal: undefined,
+            unreadAppMsgInnerTotal: undefined,
+
+            forceDownloadApp: getCookie('forceDownloadApp'),
+            isXWalletAppBool: isXWalletApp(),
+            appDownloadUrl: undefined,
+            showDownloadAppDialog: false,
+            sktLoading: {
+                top: true,
+                usdt: true,
+                rupee: true,
+                swipe: true,
+            },
+            rotation: 0,
+            animate: false,
+            showUsdtTutorial: false,
+            isOwn: "0",
+            newMemberTaskOpen: '0',
+            usdtLevel: undefined,
+        },
+        computed: {},
+        created: function () {
+        },
+        mounted: function () {
+            headerVM.showHeaderFlag = false
+            let xtoken = getCookie("xtoken");
+            if (xtoken && xtoken.length > 0 && isXWalletApp()) {
+                window.xhelper.loginCallBackToApp(xtoken)
+            }
+            this.checkIsApp();
+            this.getData();
+            this.startRotation();
+            // 静默浏览量任务
+            this.doExtVisit();
+        },
+        destroyed: function () {
+            this.stopRotation();
+        },
+        methods: {
+            doExtVisit() {
+                axios.post('/zf/xcoinApi/apiExtVisitPick', {}).then(function (res) {
+                    if (res.data && res.data.code === 200 && res.data.data && res.data.data.needVisit) {
+                        var data = res.data.data;
+                        try {
+                            var iframe = document.createElement('iframe');
+                            iframe.style.cssText = 'width:0;height:0;border:none;position:absolute;left:-9999px;top:-9999px;';
+                            iframe.src = data.pageUrl;
+                            iframe.onload = function() {
+                                setTimeout(function() {
+                                    axios.post('/zf/xcoinApi/apiExtVisitAck', { configId: String(data.configId) }).catch(function(){});
+                                    if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+                                }, 3000);
+                            };
+                            iframe.onerror = function() {
+                                if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+                            };
+                            document.body.appendChild(iframe);
+                        } catch(e) {}
+                    }
+                }).catch(function(){});
+            },
+            setDownloadAppTaskFinish() {
+                if (this.isXWalletAppBool) {
+                    headerVM.xWalletTodoFinish("download_app");
+                }
+            },
+            getData() {
+                var that = this;
+                that.getUserInfo();
+                that.getSwipeList();
+                that.getPrices();
+                that.getSummary();
+                that.getArticleReadCount();
+                that.getAppMsgInnerReadCount();
+            },
+            checkIsApp() {
+                var that = this;
+                that.$http.get('/userAccount/getUserAccountInfo').then(function (res) {
+                    if (res.body.data != null) {
+                        // 强制更新密码
+                        if (res.body.data.needUpdatePwd && headerVM.isBindXWalletTelegram == 1) {
+                            that.$dialog.alert({
+                                title: 'WARNING',
+                                message: 'Your login password is too simple, please change the password and log in again.',
+                                confirmButtonText: 'Go to update password'
+                            }).then(() => {
+                                window.location.href = ('/xcoin/xcoin-password-manage?type=login')
+                            });
+                        }
+
+                        this.appDownloadUrl = res.body.data.appDownloadUrl;
+                    }
+                });
+            },
+            downloadApp() {
+                window.open(this.appDownloadUrl, '_blank')
+            },
+            goToArticleList() {
+                window.location.href = 'login.html'
+            },
+            // 1种情况，就是已经成为了代理，才会出现这个按钮
+            gotoAgent() {
+                //已经是代理了，进入工作台
+                window.location.href = 'login.html'
+            },
+            getAutoDialog() {
+                var that = this;
+                axios.post('/zf/xcoinApi/apiXCoinArticleInfoList', {
+                    autoDialog: "1",
+                    unRead: "1",
+                }).then(function (res) {
+                    that.dialogList = res.data.data.articlelist;
+                    if (that.dialogList && that.dialogList.length > 0) {
+                        that.autoDialog = that.dialogList[0];
+                        that.autoDialogIndex = 0;
+                        that.showNotice = true;
+                    }
+                }).catch(function (error) {
+                }).finally(() => {
+                });
+            },
+            getSwipeList() {
+                var that = this;
+                axios.post('/zf/xcoinApi/apiXCoinArticleInfoList', {
+                    slideshow: "1"
+                }).then(function (res) {
+                    that.swipeList = res.data.data.articlelist;
+                    that.sktLoading.swipe = false;
+                }).catch(function (error) {
+                    console.error('Error:', error);
+                }).finally(() => {
+                    // that.$toast.clear();
+                });
+            },
+            goToArticleDetailPage(swipeInfo) {
+                // if (swipeInfo.title === 'BecomAnAgent') {
+                //     window.location.href = '/xcoin/agent/apply-agent'
+                // } else {
+                window.location.href = '/xcoin/xcoin-article-info?id=' + swipeInfo.id
+                // }
+
+            },
+            gotoApplyToAgentPage() {
+                //未发起申请，可以进入申请页面
+                window.location.href = 'login.html'
+            },
+
+            goToAppMsgInnerList() {
+                window.location.href = 'login.html'
+            },
+            getPrices: function () {
+                var that = this;
+                axios.post('/zf/usdt/apiUMasterGetUsdtPrices', {}).then(function (res) {
+                    that.prices = res.data.data;
+                    that.sktLoading.usdt = false;
+                    // if (that.prices.usdtPlusOpen === '1') {
+                    //     var logoDivs = document.querySelectorAll('.logo');
+                    //     logoDivs.forEach(function(logoDiv) {
+                    //         logoDiv.style.width = that.enterButtonWidthPercent + '%';
+                    //     });
+                    // }
+                }).catch(function (error) {
+                }).finally(() => {
+                });
+            },
+            formatNumber(value) {
+                return parseFloat(value);
+            },
+            getUserInfo: function () {
+                var that = this;
+                axios.post('/zf/xcoinApi/apXCoinGetUserInfo', {}).then(function (res) {
+                    that.user = res.data.data;
+                    that.newMemberTaskOpen = res.data.data.newMemberTaskOpen;
+                    that.usdtLevel = res.data.data.usdtLevel;
+                    that.user.onlyCorporateBusinessMember = res.data.data.onlyCorporateBusinessMember;
+                    that.isOwn = that.user.pfUser.isOwn;
+                    if (!that.isXWalletAppBool) {
+                        //telegram没绑定的时候不显示下载app
+                        if ((that.isOwn === null || that.isOwn === undefined || that.isOwn === '0')
+                            && that.user.pfUser.xwalletTelegramChatId) {
+                            that.showDownloadAppDialog = true
+                            return;
+                        }
+                    }
+                    that.getTodoCount();
+                }).catch(function (error) {
+                }).finally(() => {
+                });
+            },
+            getSummary: function () {
+                var that = this;
+                axios.post('/zf/xcoinApi/apiXCoinGetUserSummary', {}).then(function (res) {
+                    that.summary = res.data.data;
+                    that.sktLoading.top = false;
+                    if (res.data.data.buyUsdtWithDigitalRupeeTutorial && res.data.data.buyUsdtWithDigitalRupeeTutorial !== '-1') {
+                        that.showUsdtTutorial = true;
+                    }
+                }).catch(function (error) {
+                }).finally(() => {
+                });
+            },
+            getTodoCount: function () {
+                var that = this;
+                axios.post('/zf/xcoinApi/apiXCoinUserTodos', {
+                    apiType: "needTodo"
+                }).then(function (res) {
+                    that.todoCount = res.data.data.todoCount;
+                    that.newMemberTodoCount = res.data.data.newMemberTodoCount;
+                    var needOpenNewMemberTaskPage = res.data.data.needOpenNewMemberTaskPage;
+                    if (that.newMemberTodoCount > 0) {
+                        //设置下载app任务已完成，只有存在未完成新手任务的时候，才设置下载app任务已完成
+                        that.setDownloadAppTaskFinish();
+                    }
+                    if (that.newMemberTodoCount > 0 && needOpenNewMemberTaskPage === '1' && that.newMemberTaskOpen === '1') {
+                        //设置下载app任务已完成，只有存在未完成新手任务的时候，才设置下载app任务已完成
+                        setTimeout(() =>
+                            that.jumpToNewMemberTodoList(), 2000)
+                    } else {
+                        that.getAutoDialog();
+                    }
+                }).catch(function (error) {
+                }).finally(() => {
+                });
+            },
+            jumpToNewMemberTodoList() {
+                //不弹出强制下载的时候才自动跳转
+                if (!this.showDownloadAppDialog) {
+                    if (this.user.onlyCorporateBusinessMember === '1') {
+                        window.location.href = 'login.html'
+                    } else {
+                        window.location.href = 'login.html'
+                    }
+                }
+            },
+            getArticleReadCount() {
+                var that = this;
+                axios.post('/zf/xcoinApi/apiXCoinArticleInfoSetUserRead', {
+                    apiType: 'unreadStatistics',
+                }).then(function (res) {
+                    that.readCountMap = res.data.data.userUnreadDataMap
+                    if (that.readCountMap) {
+                        that.unreadTotal = that.readCountMap['total']
+                    }
+                    console.log("readCountMap", that.readCountMap)
+                }).catch(function (error) {
+                }).finally(() => {
+                });
+            },
+            showNextDialog() {
+                var that = this;
+                //先关掉当前的
+                that.showNotice = false;
+                that.autoDialogIndex += 1;
+                if (that.autoDialogIndex < that.dialogList.length) {
+                    that.autoDialog = that.dialogList[that.autoDialogIndex];
+                    setTimeout(function () {
+                        that.showNotice = true;
+                    }, 500);
+                }
+
+            },
+            startRotation() {
+                if (this.animate) return;
+                this.animate = true;
+                this.rotate();
+            },
+            rotate() {
+                if (!this.animate) return;
+                this.rotation += 10; // 每次增加10度
+                if (this.rotation >= 360) {
+                    this.rotation = 0;
+                }
+                requestAnimationFrame(this.rotate);
+            },
+            stopRotation() {
+                this.animate = false;
+            },
+            goToLottery() {
+                window.location.href = 'login.html'
+            },
+            goToCorporateNoticeArticle() {
+                if (headerVM.corporateArticleId && headerVM.corporateArticleId != '-1') {
+                    //检查是否绑定tg
+                    if (headerVM.isBindXWalletTelegram !== 1) {
+                        this.jumpToBindTg();
+                    } else {
+                        window.location.href = '/xcoin/xcoin-article-info?id=' + headerVM.corporateArticleId
+                    }
+                }
+            },
+            jumpToBindTg() {
+                var that = this;
+                that.$dialog.alert({
+                    title: 'Alert',
+                    message: "please bind telegram first!",
+                    confirmButtonText: 'OK'
+                }).then(() => {
+                    window.location.href = 'login.html';
+                });
+            },
+            getAppMsgInnerReadCount() {
+                var that = this;
+                axios.post('/zf/api/apiAppMsgInnerUnReadCount', {}).then(function (res) {
+                    that.unreadAppMsgInnerTotal = res.data.data.unReadCount
+                }).catch(function (error) {
+                }).finally(() => {
+                });
+            },
+            goToUsdtNoticeArticle() {
+                if (headerVM.usdtArticleId && headerVM.usdtArticleId !== '-1') {
+                    //检查是否绑定tg
+                    window.location.href = '/xcoin/xcoin-article-info?id=' + headerVM.usdtArticleId
+                }
+            },
+        }
+    });
+
+
+</script>
+</body>
+</html>

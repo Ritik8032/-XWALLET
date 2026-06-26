@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+
+<!-- Mirrored from xwallet.umasterking.com/login by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 26 Jun 2026 07:17:27 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title></title>
+    <link rel="stylesheet" href="js/cjs/twitter-bootstrap/4.1.0/css/bootstrap.min.css">
+    <script src="js/cjs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="js/cjs/layer/2.3/layer.js"></script>
+    <script src="js/cjs/vue/2.6/vue.min.js"></script>
+    <script src="js/cjs/vue-resource/1.5.1/vue-resource.min.js"></script>
+    <script src="js/cjs/vue-i18n/a/vue-i18n.js"></script>
+    <script src="js/i18n/lang/en2e79.js?v=a002"></script>
+    <script src="js/i18n/i18n.js"></script>
+    <script src="js/cjs/vue-clipboard2/vue-clipboard.min3860.js?v=1"></script>
+    <script src="js/common/common30f4.js?v=3"></script>
+    <link href="js/cjs/vant/lib/index3860.css?v=1" rel="stylesheet" type="text/css">
+    <script src="js/cjs/vant/lib/vant.min3860.js?v=1"></script>
+
+    <link href="css/common/commonfc11.css?v=a001" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="js/cjs/twitter-bootstrap/4.1.0/css/bootstrap.min.css">
+    <script src="js/cjs/popper.js/1.12.5/umd/popper.min.js"></script>
+    <script src="js/cjs/twitter-bootstrap/4.1.0/js/bootstrap.min.js"></script>
+    <link href="js/cjs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="js/components/busi-component-image-uploadae52.js?v=5"></script>
+    <script src="js/components/busi-component-order-image-upload1c07.js?v=17"></script>
+    <style type="text/css">
+        body {
+            font-family: xcoinLight, xcoinBold, Gilroy-Regular, PingFangSC-Regular, Roboto, Helvetica Neue, Helvetica, Tahoma,
+            Arial, PingFang SC-Light, Microsoft YaHei;
+        }
+
+        @font-face {
+            font-family: 'xcoinLight';
+            src: url(font/Gilroy-Light.otf) format('opentype');
+        }
+
+        @font-face {
+            font-family: 'xcoinBold';
+            src: url(font/Gilroy-ExtraBold.otf) format('opentype');
+        }
+
+        .login-container {
+            padding-top: 7rem;
+            background: url(images/bg.png) 0 0 no-repeat;
+            background-size: 100%;
+        }
+
+        .website-title {
+            position: fixed;
+            width: 100%;
+            font-size: 30px;
+            font-weight: bold;
+            color: #f8f9fa;
+            z-index: 5;
+            text-align: center;
+            top: 4rem;
+        }
+
+        .login-btn {
+            margin-bottom: 1rem;
+        }
+
+        .text_1 {
+            font-size: 24px;
+            font-family: xcoinBold;
+        }
+
+        .text_2 {
+            font-size: 24px;
+            font-family: xcoinBold;
+        }
+
+        .text-wrapper_3 {
+            width: 100%;
+            height: 16px;
+            overflow-wrap: break-word;
+            font-size: 0;
+            font-family: xcoinLight;
+            font-weight: 500;
+            text-align: left;
+            white-space: nowrap;
+            line-height: 16px;
+            align-self: center;
+            margin-top: 24px;
+        }
+
+        .text_10 {
+            overflow-wrap: break-word;
+            color: rgba(51, 51, 51, 1);
+            font-size: 12px;
+            font-family: xcoinLight;
+            font-weight: 500;
+            text-align: left;
+            white-space: nowrap;
+            line-height: 16px;
+        }
+
+        .text_11 {
+            overflow-wrap: break-word;
+            color: rgba(18, 186, 123, 1);
+            font-size: 12px;
+            font-family: AvenirNext-Medium;
+            font-weight: 500;
+            text-align: left;
+            white-space: nowrap;
+            line-height: 16px;
+        }
+
+    </style>
+</head>
+
+<body>
+<!--<div th:replace="common/xcoin-header-vant::html"></div>-->
+<div id="login" v-cloak>
+    <div class="page-body">
+        <!--        <div class="website-title" style="margin-bottom: 1rem;color:#12BA7B;font-family: xcoinBold">xWallet</div>-->
+
+        <div class="container " style="margin-top: 5rem">
+            <div style="margin-bottom: 30px;">
+                <span class="text_1">Login</span>
+                <div style="height: 30px"></div>
+                <span class="text_2">Welcome&nbsp;to&nbsp;xWallet</span>
+            </div>
+            <form>
+                <div class="input-group input-group-lg mb-4">
+                    <!--                    <div class="input-group-prepend">-->
+                    <!--                        <span class="input-group-text"><i class="fa fa-user-circle-o" aria-hidden="true"></i></span>-->
+                    <!--                    </div>-->
+                    <input id="pleaseInputUserName" style="height: 60px" type="text" class="form-control"
+                           placeholder="Username"
+                           v-model="userName">
+                </div>
+                <div class="input-group input-group-lg mb-4">
+                    <!--                    <div class="input-group-prepend">-->
+                    <!--                        <span class="input-group-text"><i class="fa fa-key" aria-hidden="true"></i></span>-->
+                    <!--                    </div>-->
+                    <input id="pleaseInputPassword" style="height: 60px" type="password" class="form-control"
+                           placeholder="Password" v-model="password">
+                </div>
+            </form>
+
+            <div style="text-align: right">
+            <span style="font-size: 12px;text-align: right;"
+                  v-on:click="window.location.href='/xcoin/xcoin-forget-login-pwd?outLogin=true'">Forgot&nbsp;password?</span>
+            </div>
+            <div style="display: flex; align-items: center; font-size: 12px; margin-top: 15px;padding-top: 15px">
+                <van-checkbox v-model="agreement" checked-color="#12BA7B" icon-size='14px'>I&nbsp;agree&nbsp;to&nbsp;user&nbsp;</van-checkbox>
+                <span style="color: #12BA7B; margin-left: 5px;" @click="window.location.href='/xcoin/privacyAgreement'">Privacy Agreement</span>
+            </div>
+
+
+            <button type="button" class="btn btn-danger btn-lg btn-block login-btn"
+                    :disabled="loginDisabled"
+                    style="color:white;background-color: #12BA7B;border-color:#12BA7B;font-family: xcoinBold;height: 60px;margin-top: 25px"
+                    v-on:click="login">
+                {{tc("登录")}}
+            </button>
+
+
+            <!--                <button type="button" class="btn btn-light btn-lg btn-block"-->
+            <!--                        style="color:white;background-color: #f18a93;border-color:#f18a93;" v-show="registerEnabled"-->
+            <!--                        v-on:click="window.location.href = ('/register')">{{tc("注册")}}-->
+            <!--                </button>-->
+            <!--                <button type="button" class="btn btn-primary btn-lg btn-block"-->
+            <!--                        v-on:click="window.location.href='/xcoin/xcoin-forget-login-pwd'"-->
+            <!--                        style="color:white;background-color: #b3b8bd;border-color:#b3b8bd;">forget your login password?-->
+            <!--                </button>-->
+            <div class="text-wrapper_3" v-on:click="window.location.href = ('/register')">
+                <span style="display: flow;text-align: center;">
+                    <span class="text_10">Don't&nbsp;have&nbsp;an&nbsp;account?</span>
+                <span class="text_11">Create&nbsp;an&nbsp;account</span>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+<!--	<div th:replace="common/footer::html"></div>-->
+<script type="text/javascript">
+    var loginVM = new Vue({
+        el: '#login',
+        data: {
+            // websiteTitle: '',
+            registerEnabled: false,
+            userName: getCookie('cacheUserName'),
+            password: '',
+            agreement: undefined,
+            loginDisabled: false,
+            deviceId: ''
+        },
+        computed: {},
+        created: function () {
+            window.getXhkey = this.getXhkey;
+        },
+        mounted: function () {
+            this.loadRegisterSetting();
+            if (window.xhelper) {
+                //设备Id
+                this.deviceId = window.xhelper.getDeviceId()
+            }
+        },
+        methods: {
+            getXhkey() {
+                return 'xw.dd132dxhuif23fnfj14'
+            },
+            //
+            // loadWebsiteTitle: function () {
+            //     var that = this;
+            //     that.$http.get('/masterControl/getSystemSetting').then(function (res) {
+            //         that.websiteTitle = res.body.data.websiteTitle;
+            //     });
+            // },
+
+            loadRegisterSetting: function () {
+                var that = this;
+                that.$http.get('/masterControl/getRegisterSetting').then(function (res) {
+                    that.registerEnabled = res.body.data.registerEnabled;
+                });
+            },
+
+            login: function () {
+                var that = this;
+                console.log("agreement", that.agreement)
+                if (that.userName == null || that.userName == '') {
+                    that.$dialog.alert({
+                        title: 'Alert',
+                        message: tc("请输入用户名"),
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        return;
+                    });
+                    return;
+                }
+                if (that.password == null || that.password == '') {
+                    that.$dialog.alert({
+                        title: 'Alert',
+                        message: tc("请输入密码"),
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        return;
+                    });
+                    return;
+                }
+                if (!that.agreement) {
+                    that.$dialog.alert({
+                        title: 'Alert',
+                        message: 'Please read and agree to the Privacy Agreement',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        return;
+                    });
+                    return;
+                }
+                that.loginDisabled = true;
+                that.$toast.loading({
+                    duration: 0,
+                    forbidClick: true,
+                    loadingType: 'spinner',
+                    message: "processing"
+                });
+                that.$http.post('/login', {
+                    username: that.userName,
+                    password: that.password,
+                    deviceId: that.deviceId
+                }, {
+                    emulateJSON: true
+                }).then(function (res) {
+                    that.$http.get('/pfv2/wallet/headCntData').then(function (res) {
+                        that.$toast.clear();
+                        if (res.body.code == 999) {
+                            layer.msg("please input the right username&passwd to login", {time: 7000});
+                        } else {
+                            window.location.href = 'my-home-page.html';
+                        }
+                    }).finally(function () {
+                        that.$toast.clear();
+                    });
+                }).catch(function (res) {
+                    that.$toast.clear();
+                }).finally(function () {
+                    that.loginDisabled = false;
+                });
+            }
+        }
+    });
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"6d3d68290d464cd0a3ee2c6a874f6dd5","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+
+<!-- Mirrored from xwallet.umasterking.com/login by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 26 Jun 2026 07:17:36 GMT -->
+</html>
